@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<title>Perfil de Usuario - GafIA</title>
+<link rel="stylesheet" href="css/admin.css" />
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f0f2f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+  }
+  .menu-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #F2BF5C;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    transition: background-color 0.3s ease;
+  }
+  .menu-btn:hover {
+    background: #F2BF5C;
+  }
+  .profile-card {
+    background: white;
+    padding: 30px 40px;
+    border-radius: 10px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    max-width: 450px;
+    width: 100%;
+    text-align: center;
+  }
+  .profile-card img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #F2BF5C;
+    margin-bottom: 20px;
+  }
+  .profile-card label {
+    display: block;
+    text-align: left;
+    margin: 10px 0 5px;
+    font-weight: bold;
+  }
+  .profile-card input,
+  .profile-card select {
+    width: calc(100% - 20px);
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+  }
+  .profile-card button {
+    padding: 10px 20px;
+    background: #F2BF5C;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 5px 10px 0 10px;
+    font-size: 16px;
+  }
+  .profile-card button:hover {
+    background: #F2BF5C;
+  }
+  .logout-link {
+    display: inline-block;
+    margin-top: 25px;
+    color: red;
+    text-decoration: none;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<a href="menu1.html" class="menu-btn">Regresar al Menú</a>
+
+<div class="profile-card">
+  <img src="https://cdn-icons-png.flaticon.com/512/147/147144.png" alt="Avatar Usuario" />
+
+  <label for="nombre">Nombre:</label>
+  <input type="text" id="nombre" disabled />
+
+  <label for="correo">Correo:</label>
+  <input type="email" id="correo" disabled />
+
+  <label for="rol">Rol:</label>
+  <select id="rol" disabled>
+    <option value="usuario">Usuario Normal</option>
+    <option value="cuidador">Cuidador</option>
+    <option value="no-vidente">No Vidente</option>
+  </select>
+
+  <label for="edad">Edad:</label>
+  <input type="number" id="edad" min="0" max="120" disabled />
+
+  <label for="telefono">Teléfono:</label>
+  <input type="tel" id="telefono" pattern="[0-9]{7,15}" placeholder="Solo números" disabled />
+
+  <label for="direccion">Dirección:</label>
+  <input type="text" id="direccion" disabled />
+
+  <div>
+    <button id="editarBtn" onclick="activarEdicion()">Editar</button>
+    <button id="guardarBtn" onclick="guardarCambios()" style="display: none;">Guardar Cambios</button>
+  </div>
+
+  <a class="logout-link" href="index.html">Cerrar sesión</a>
+</div>
+
+<script>
+  window.onload = function() {
+    const perfil = {
+      nombre: localStorage.getItem('user_nombre') || 'Juan Pérez',
+      correo: localStorage.getItem('user_correo') || 'juanperez@example.com',
+      rol: localStorage.getItem('user_rol') || 'usuario',
+      edad: localStorage.getItem('user_edad') || '25',
+      telefono: localStorage.getItem('user_telefono') || '0987654321',
+      direccion: localStorage.getItem('user_direccion') || 'Calle Falsa 123'
+    };
+
+    document.getElementById('nombre').value = perfil.nombre;
+    document.getElementById('correo').value = perfil.correo;
+    document.getElementById('rol').value = perfil.rol;
+    document.getElementById('edad').value = perfil.edad;
+    document.getElementById('telefono').value = perfil.telefono;
+    document.getElementById('direccion').value = perfil.direccion;
+  };
+
+  function activarEdicion() {
+    ['nombre', 'correo', 'rol', 'edad', 'telefono', 'direccion'].forEach(id => {
+      document.getElementById(id).disabled = false;
+    });
+    document.getElementById('editarBtn').style.display = 'none';
+    document.getElementById('guardarBtn').style.display = 'inline-block';
+  }
+
+  function guardarCambios() {
+    const nombre = document.getElementById('nombre').value.trim();
+    const correo = document.getElementById('correo').value.trim();
+    const rol = document.getElementById('rol').value;
+    const edad = document.getElementById('edad').value.trim();
+    const telefono = document.getElementById('telefono').value.trim();
+    const direccion = document.getElementById('direccion').value.trim();
+
+    if (!nombre || !correo || !rol || !edad || !telefono || !direccion) {
+      alert('Completa todos los campos antes de guardar.');
+      return;
+    }
+
+    localStorage.setItem('user_nombre', nombre);
+    localStorage.setItem('user_correo', correo);
+    localStorage.setItem('user_rol', rol);
+    localStorage.setItem('user_edad', edad);
+    localStorage.setItem('user_telefono', telefono);
+    localStorage.setItem('user_direccion', direccion);
+
+    ['nombre', 'correo', 'rol', 'edad', 'telefono', 'direccion'].forEach(id => {
+      document.getElementById(id).disabled = true;
+    });
+
+    document.getElementById('editarBtn').style.display = 'inline-block';
+    document.getElementById('guardarBtn').style.display = 'none';
+
+    alert('Perfil actualizado con éxito.');
+  }
+</script>
+
+</body>
+</html>

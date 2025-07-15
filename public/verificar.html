@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Verificar Correo - GafIA</title>
+    <link rel="stylesheet" href="css/verificar.css" />
+</head>
+<body>
+    <form id="formVerificar">
+        <h2>Verifica tu correo</h2>
+        <p>Hemos enviado un código a tu correo. Ingrésalo para completar el registro.</p>
+
+        <input type="email" id="correo" name="correo" placeholder="Correo" required />
+        <input type="text" id="codigo" name="codigo" placeholder="Código de verificación" required />
+
+        <button type="submit">Verificar</button>
+        <button id="btnReenviar" type="button">Reenviar código</button>
+        <a href="index.html">Volver a Login</a>
+    </form>
+
+    <script>
+    const form = document.getElementById('formVerificar');
+    const btnReenviar = document.getElementById('btnReenviar');
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const data = {
+            correo: this.correo.value,
+            codigo: this.codigo.value
+        };
+
+        fetch('/auth/validar-codigo', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        })
+        .then(res => res.json())
+        .then(result => {
+            if (result.success) {
+                // Redirige a login con parámetro verified
+                window.location.href = 'index.html?verified=true';
+            } else {
+                alert(result.message);
+            }
+        })
+        .catch(() => alert('Error al verificar el código'));
+    });
+
+    btnReenviar.addEventListener('click', () => {
+        const correo = form.correo.value;
+        if (!correo) {
+            alert('Por favor ingresa tu correo primero.');
+            return;
+        }
+
+        fetch('/auth/enviar-codigo', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ correo })
+        })
+        .then(res => res.json())
+        .then(data => alert(data.mensaje || 'Código reenviado'))
+        .catch(() => alert('Error al reenviar el código'));
+    });
+    </script>
+</body>
+</html>

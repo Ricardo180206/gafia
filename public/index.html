@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Login - GafIA</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <form id="formLogin">
+        <img src="imag1.png" alt="Logo GafIA" class="logo" />
+        <h2>Acceder</h2>
+        <input type="text" name="usuario" placeholder="Usuario" required />
+        <input type="password" name="contrasena" placeholder="Contraseña" required />
+        <button type="submit"><span>Acceder</span></button>
+        <a href="register.html">Crear cuenta</a>
+    </form>
+
+    <script>
+    // Login
+    document.getElementById('formLogin').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const data = {
+            usuario: this.usuario.value,
+            contrasena: this.contrasena.value
+        };
+
+        fetch('/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        })
+        .then(res => res.json())
+        .then(result => {
+            if (result.success) {
+                alert(result.message);
+                if (result.rol === 'admin') {
+                    window.location.href = 'admin.html';
+                } else {
+                    window.location.href = 'usuario.html';
+                }
+            } else {
+                alert(result.message);
+            }
+        })
+        .catch(() => alert('Error al iniciar sesión'));
+    });
+
+    // Alerta post-verificación
+    function getQueryParam(param) {
+        const urlParams = new URLSearchParams(window.location.search);
+        return urlParams.get(param);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        const verified = getQueryParam('verified');
+        if (verified === 'true') {
+            alert('Verificación completada');
+            window.history.replaceState({}, document.title, window.location.pathname);
+        }
+    });
+
+    // 🧠 Captura posición del cursor para el botón
+    const buttons = document.querySelectorAll("button");
+    buttons.forEach(button => {
+        button.addEventListener("mousemove", e => {
+            const rect = button.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            button.style.setProperty("--x", `${x}px`);
+            button.style.setProperty("--y", `${y}px`);
+        });
+    });
+    </script>
+</body>
+</html>
