@@ -1,3 +1,4 @@
+console.log("auth.js cargado ✅");
 const express = require('express');
 const router = express.Router();
 const pool = require('../db/connection');
@@ -60,14 +61,21 @@ router.post('/login', async (req, res) => {
         const result = await pool.query('SELECT * FROM usuarios WHERE usuario = $1', [usuario]);
 
         if (result.rows.length > 0) {
-            const validPassword = await bcrypt.compare(contrasena, result.rows[0].contrasena);
+            const user = result.rows[0];
+            const validPassword = await bcrypt.compare(contrasena, user.contrasena);
 
             if (validPassword) {
                 res.json({
-                    success: true,
-                    message: 'Acceso permitido',
-                    rol: result.rows[0].rol // asumiendo que tienes este campo
-                });
+    success: true,
+    message: 'Acceso permitido',
+    rol: user.rol,
+    usuario: user.usuario,
+    id: user.id,
+    nombre: user.nombre,
+    apellido: user.apellido
+});
+
+
             } else {
                 res.json({ success: false, message: 'Contraseña incorrecta' });
             }
@@ -79,6 +87,7 @@ router.post('/login', async (req, res) => {
         res.status(500).json({ success: false, message: 'Error al iniciar sesión' });
     }
 });
+
 
 // REENVIAR CÓDIGO
 router.post('/enviar-codigo', async (req, res) => {
@@ -127,5 +136,25 @@ router.post('/validar-codigo', async (req, res) => {
         res.status(500).json({ success: false, message: 'Error en el servidor' });
     }
 });
+
+// PERFIL POR ID
+router.get('/perfil/:id', async (req, res) => {
+    const { id } = req.params;
+    try {
+        const result = await pool.query('SELECT nombre, apellido, usuario, correo, cumple, rol FROM usuarios WHERE id = $1', [id]);
+        if (result.rows.length > 0) {
+            res.json({
+                success: true,
+                user: result.rows[0]
+            });
+        } else {
+            res.status(404).json({ success: false, message: 'Usuario no encontrado' });
+        }
+    } catch (err) {
+        console.error('Error al obtener perfil:', err);
+        res.status(500).json({ success: false, message: 'Error al obtener perfil' });
+    }
+});
+
 
 module.exports = router;

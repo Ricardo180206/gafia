@@ -50,7 +50,9 @@ input[type="checkbox"] {
     margin-right: 5px;
 }
 
+/* ✅ Botón con efecto desde el cursor */
 button {
+    position: relative;
     width: 95%;
     padding: 12px;
     background: #43CEA2;
@@ -60,11 +62,37 @@ button {
     cursor: pointer;
     font-weight: bold;
     margin-top: 15px;
-    transition: background 0.3s;
+    overflow: hidden;
+    z-index: 1;
+    transition: color 0.3s ease;
+}
+
+button::before {
+    content: "";
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    width: 0;
+    height: 0;
+    background: black;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.4s ease, height 0.4s ease;
+    z-index: 0;
+}
+
+button:hover::before {
+    width: 300%;
+    height: 300%;
 }
 
 button:hover {
-    background: #38b891;
+    color: white;
+}
+
+button span {
+    position: relative;
+    z-index: 2;
 }
 
 a {

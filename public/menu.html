@@ -1,99 +1,37 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<title>Menú Principal - GafIA (Administrador)</title>
-<style>
-  body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f0f2f5;
-    display: flex;
-    flex-direction: column;
-    height: 100vh;
-  }
-
-  .top-bar {
-    background: #38b891;
-    color: white;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 12px 20px;
-  }
-  .top-bar h1 {
-    margin: 0;
-    font-size: 22px;
-  }
-  .top-bar .menu-options {
-    display: flex;
-    gap: 15px;
-  }
-  .top-bar .menu-options a {
-    color: white;
-    text-decoration: none;
-    font-weight: bold;
-    transition: opacity 0.2s ease;
-  }
-  .top-bar .menu-options a:hover {
-    opacity: 0.7;
-  }
-
-  .main-content {
-    flex: 1;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-  }
-
-  .bottom-bar {
-    background: #ddd;
-    padding: 10px;
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-  }
-  .bottom-bar button {
-    padding: 10px 20px;
-    background: #38b891;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: background-color 0.2s ease;
-  }
-  .bottom-bar button:hover {
-    background: #38b891;
-  }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GafIA - Inicio</title>
+  <link rel="stylesheet" href="css/menu.css">
 </head>
 <body>
+  <header class="navbar">
+    <div class="nav-icons">
+      <div class="icon-item">
+        <img src="css/logo-home.png" alt="Home">
+        <p>Home</p>
+      </div>
+      <div class="icon-item">
+        <img src="css/logo-gps.png" alt="GPS">
+        <p>GPS</p>
+      </div>
+      <div class="icon-item">
+        <img src="css/logo-ayuda.png" alt="Ayuda">
+        <p>Ayuda</p>
+      </div>
 
-<div class="top-bar">
-  <h1>GafIA - Administrador</h1>
-  <div class="menu-options">
-    <a href="#">Ubicación Invidente</a>
-    <a href="#">Estado de la Batería</a>
-    <a href="admin.html" id="perfilLink">Perfil</a>
-    <a href="#">Notificaciones</a>
-    <a href="index.html">Cerrar Sesión</a>
-  </div>
-</div>
+      <!-- ✅ Enlace al perfil del admin -->
+      <a href="perfil-admin.html" class="icon-item">
+        <img src="css/logo-perfil.png" alt="Perfil">
+        <p>Perfil</p>
+      </a>
+    </div>
+  </header>
 
-<div class="main-content">
-  <div>
-    <h2>Bienvenido al Menú Principal de Administrador</h2>
-    <p>Selecciona las opciones de la parte superior para gestionar tu cuenta o ver información en tiempo real.</p>
-  </div>
-</div>
-
-<div class="bottom-bar">
-  <button onclick="alert('Función de ayuda rápida activada')">Ayuda Rápida</button>
-  <button onclick="alert('Historial de actividades abierto')">Historial</button>
-  <button onclick="alert('Acceso a soporte técnico')">Soporte</button>
-</div>
-
+  <main class="contenido">
+    <!-- Espacio blanco para agregar contenido después -->
+  </main>
 </body>
 </html>

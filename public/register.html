@@ -19,7 +19,9 @@
             <input type="checkbox" required> Acepto términos y condiciones
         </label>
 
-        <button type="submit">Crear cuenta</button>
+        <!-- ✅ Botón modificado con <span> -->
+        <button type="submit"><span>Crear cuenta</span></button>
+
         <a href="index.html">Volver a Login</a>
     </form>
 
@@ -50,6 +52,18 @@
             }
         })
         .catch(() => alert('Error en el registro'));
+    });
+
+    // 🧠 Efecto del botón desde el cursor
+    const buttons = document.querySelectorAll("button");
+    buttons.forEach(button => {
+        button.addEventListener("mousemove", e => {
+            const rect = button.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            button.style.setProperty("--x", `${x}px`);
+            button.style.setProperty("--y", `${y}px`);
+        });
     });
     </script>
 </body>

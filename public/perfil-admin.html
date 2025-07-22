@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Perfil Admin - GafIA</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <div class="admin-container">
+    <div class="profile-header">
+      <div class="photo-container">
+        <img src="img/default-profile.png" alt="Foto de perfil" id="fotoPerfil">
+        <input type="file" id="cambiarFoto" style="display: none">
+        <button onclick="document.getElementById('cambiarFoto').click()">Cambiar Foto</button>
+      </div>
+      <div>
+        <h2 id="nombreCompleto">Admin Principal</h2>
+        <p>Rol: <span id="rol">admin</span></p>
+      </div>
+    </div>
+
+    <form id="formAdmin">
+      <label>Nombre: <input type="text" name="nombre" required></label>
+      <label>Apellido: <input type="text" name="apellido" required></label>
+      <label>Correo: <input type="email" name="correo" required></label>
+      <label>Usuario: <input type="text" name="usuario" required></label>
+      <label>Fecha de nacimiento: <input type="date" name="cumple" required></label>
+      <button type="submit">Guardar Cambios</button>
+    </form>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const id = localStorage.getItem('userId'); // ✅ Esto sí existe
+      const rol = localStorage.getItem('rol');
+
+      if (!id || rol !== 'admin') {
+        alert('Acceso denegado. Inicia sesión como administrador.');
+        window.location.href = 'index.html';
+        return;
+      }
+
+      try {
+        const res = await fetch(`/auth/perfil/${id}`);
+        const data = await res.json();
+
+        if (data.success) {
+          const u = data.user;
+          document.getElementById('nombreCompleto').innerText = `${u.nombre} ${u.apellido}`;
+          document.querySelector('input[name=nombre]').value = u.nombre;
+          document.querySelector('input[name=apellido]').value = u.apellido;
+          document.querySelector('input[name=correo]').value = u.correo;
+          document.querySelector('input[name=usuario]').value = u.usuario;
+          document.querySelector('input[name=cumple]').value = u.cumple;
+          document.getElementById('rol').innerText = u.rol;
+        } else {
+          alert('No se pudo cargar la información del perfil');
+        }
+      } catch (err) {
+        console.error(err);
+        alert('Error al conectar con el servidor');
+      }
+    });
+
+    document.getElementById('formAdmin').addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      const id = localStorage.getItem('userId');
+      const data = Object.fromEntries(new FormData(this));
+      data.id = id;
+
+      try {
+        const res = await fetch('/auth/admin-update', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+
+        const result = await res.json();
+        alert(result.message);
+      } catch (error) {
+        console.error(error);
+        alert('Error al actualizar el perfil');
+      }
+    });
+  </script>
+</body>
+</html>
