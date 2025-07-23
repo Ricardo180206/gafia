@@ -65,15 +65,16 @@ router.post('/login', async (req, res) => {
             const validPassword = await bcrypt.compare(contrasena, user.contrasena);
 
             if (validPassword) {
-                res.json({
+  res.json({
     success: true,
     message: 'Acceso permitido',
     rol: user.rol,
     usuario: user.usuario,
     id: user.id,
     nombre: user.nombre,
-    apellido: user.apellido
-});
+    apellido: user.apellido,
+    correo: user.correo
+  });
 
 
             } else {
@@ -154,6 +155,23 @@ router.get('/perfil/:id', async (req, res) => {
         console.error('Error al obtener perfil:', err);
         res.status(500).json({ success: false, message: 'Error al obtener perfil' });
     }
+});
+// ACTUALIZAR PERFIL ADMIN
+router.put('/admin-update', async (req, res) => {
+  const { id, nombre, apellido, correo, usuario, cumple } = req.body;
+
+  try {
+    await pool.query(`
+      UPDATE usuarios 
+      SET nombre = $1, apellido = $2, correo = $3, usuario = $4, cumple = $5 
+      WHERE id = $6
+    `, [nombre, apellido, correo, usuario, cumple, id]);
+
+    res.json({ success: true, message: 'Perfil actualizado correctamente' });
+  } catch (error) {
+    console.error('Error al actualizar perfil:', error);
+    res.status(500).json({ success: false, message: 'Error al actualizar perfil' });
+  }
 });
 
 

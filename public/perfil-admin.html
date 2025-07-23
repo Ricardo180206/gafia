@@ -51,7 +51,7 @@
           document.querySelector('input[name=apellido]').value = u.apellido;
           document.querySelector('input[name=correo]').value = u.correo;
           document.querySelector('input[name=usuario]').value = u.usuario;
-          document.querySelector('input[name=cumple]').value = u.cumple;
+          document.querySelector('input[name=cumple]').value = u.cumple.split('T')[0];
           document.getElementById('rol').innerText = u.rol;
         } else {
           alert('No se pudo cargar la información del perfil');
