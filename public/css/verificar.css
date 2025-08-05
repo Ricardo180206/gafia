@@ -5,13 +5,18 @@
 }
 
 body {
-    background: linear-gradient(135deg, #43CEA2, #36CCA9);
+    background-image: url('imag2.png'); /* Cambia por la ruta real de tu imagen */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
     height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
     font-family: Arial, sans-serif;
 }
+
 
 form {
     background: white;

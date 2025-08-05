@@ -13,17 +13,16 @@
         <img src="css/logo-home.png" alt="Home">
         <p>Home</p>
       </div>
-      <div class="icon-item">
-        <img src="css/logo-gps.png" alt="GPS">
-        <p>GPS</p>
-      </div>
-      <div class="icon-item">
-        <img src="css/logo-ayuda.png" alt="Ayuda">
-        <p>Ayuda</p>
-      </div>
+      <a href="intro-gps.html" class="icon-item">
+      <img src="css/logo-gps.png" alt="GPS">
+      <p>GPS</p>
+      </a>
+      <a href="ayuda-usuario.html" class="icon-item">
+  <img src="css/logo-ayuda.png" alt="Ayuda">
+  <p>Ayuda</p>
+</a>
 
-      <!-- ✅ Enlace al perfil del admin -->
-      <a href="perfil-admin.html" class="icon-item">
+      <a href="perfil-usuario.html" class="icon-item">
         <img src="css/logo-perfil.png" alt="Perfil">
         <p>Perfil</p>
       </a>
@@ -31,7 +30,45 @@
   </header>
 
   <main class="contenido">
-    <!-- Espacio blanco para agregar contenido después -->
+    <!-- Primer mensaje -->
+    <div class="mensaje-central" id="mensajeScroll">
+      <h2>Bienvenido a GafIA</h2>
+      <p>Monitorea en tiempo real y asiste con confianza 👌.
+      </p>
+    </div>
+
+    <!-- Segundo mensaje -->
+    <div class="mensaje-central mensaje-secundario oculto" id="mensajeSecundario">
+      <div class="lado-izquierdo">
+        <img src="css/gafas.png" alt="Gafas IA">
+      </div>
+      <div class="lado-derecho">
+        <h2>Tú plataforma</h2>
+        <p>Tecnología que cuida junto a ti
+Cuidar a alguien con déficit visual no siempre es fácil, especialmente cuando no puedes estar cerca.
+GafIA te permite monitorear en tiempo real, recibir alertas y asistir visualmente a través de las gafas inteligentes.
+
+Pensada para cuidadores como tú, esta app te brinda herramientas para ofrecer seguridad, confianza y autonomía asistida a quienes más lo necesitan.</p>
+      </div>
+    </div>
+
+    
+    <div class="espaciador"></div>
   </main>
+
+  <script>
+    const mensaje = document.getElementById('mensajeScroll');
+    const mensaje2 = document.getElementById('mensajeSecundario');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        mensaje.classList.add('oculto');
+        mensaje2.classList.remove('oculto');
+      } else {
+        mensaje.classList.remove('oculto');
+        mensaje2.classList.add('oculto');
+      }
+    });
+  </script>
 </body>
 </html>

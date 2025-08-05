@@ -1,0 +1,125 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: url('imag2.png') no-repeat center center fixed;
+  background-size: cover;
+}
+
+
+.admin-container {
+  max-width: 700px;
+  margin: 40px auto;
+  padding: 30px;
+  background: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.profile-header {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+  margin-bottom: 35px;
+}
+
+.profile-header img {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #43CEA2;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+form label {
+  display: flex;
+  flex-direction: column;
+  font-weight: 600;
+  font-size: 15px;
+  color: #333;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="date"] {
+  padding: 10px 12px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: 1.5px solid #43CEA2;
+  background-color: #f9f9f9;
+  transition: border 0.3s ease;
+}
+
+input:focus {
+  border-color: #43CEA2;
+  outline: none;
+}
+
+.btn-azul {
+  padding: 12px;
+  background: #43CEA2;
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.btn-azul:hover {
+  background: #008fcc;
+}
+
+.btn-rojo {
+  margin-top: 20px;
+  padding: 12px;
+  background: #ff4d4f;
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.btn-rojo:hover {
+  background: #ce1e1e;
+}
+.btn-editar {
+  padding: 8px 12px;
+  font-size: 14px;
+  background: #43CEA2;
+  color: #333;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-bottom: 15px;
+  align-self: flex-start;
+}
+
+.btn-editar:hover {
+  background: #d9edf7;
+  color: #007bff;
+}
+.btn-volver {
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  z-index: 999;
+}
+
+.icono-volver {
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.icono-volver:hover {
+  transform: scale(1.1);
+}

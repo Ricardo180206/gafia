@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GAFIA - Ver Ubicación de Usuario</title>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <link rel="stylesheet" href="css/gps.css" />
+</head>
+<body>
+
+  <h2>👀 Rastreo en tiempo real de usuarios</h2>
+
+  <label for="usuario">Selecciona un usuario a rastrear:</label>
+  <select id="usuario"></select>
+
+  <div id="map"></div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
+
+  <script>
+    const rol = localStorage.getItem("rol");
+    if (rol !== "admin") {
+      alert("Acceso denegado. Solo el administrador puede ver esta página.");
+      window.location.href = "menu.html";
+    }
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCRcVqfMw8vxt3w2BB0bRBB1ffkcthRLAc",
+      authDomain: "gafia-gps.firebaseapp.com",
+      databaseURL: "https://gafia-gps-default-rtdb.firebaseio.com",
+      projectId: "gafia-gps",
+      storageBucket: "gafia-gps.appspot.com",
+      messagingSenderId: "178876975641",
+      appId: "1:178876975641:web:85be22e8a4f1a8a8f8b888"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    const mapa = L.map('map').setView([-1.8312, -78.1834], 6);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(mapa);
+    const marcador = L.marker([-1.8312, -78.1834]).addTo(mapa);
+
+    const selectUsuario = document.getElementById("usuario");
+    let ultimaRef = null;
+
+    function escucharUsuario(userId) {
+      if (ultimaRef) ultimaRef.off();
+
+      const ref = db.ref("usuarios/" + userId);
+      ref.on("value", (snap) => {
+        const data = snap.val();
+        if (data && data.latitud && data.longitud) {
+          marcador.setLatLng([data.latitud, data.longitud]);
+          mapa.setView([data.latitud, data.longitud], 16);
+        }
+      });
+
+      ultimaRef = ref;
+    }
+
+    // 🚀 Nuevo: cargar usuarios desde tu base PostgreSQL
+    async function cargarUsuariosDesdeBackend() {
+      try {
+        const res = await fetch('/auth/usuarios');
+        const usuarios = await res.json();
+
+        selectUsuario.innerHTML = "";
+
+        usuarios.forEach(u => {
+          const option = document.createElement("option");
+          option.value = u.usuario; // Este es el ID en Firebase
+          option.textContent = `${u.nombre} ${u.apellido} (${u.usuario})`;
+          selectUsuario.appendChild(option);
+        });
+
+        if (selectUsuario.options.length > 0) {
+          escucharUsuario(selectUsuario.value);
+        }
+      } catch (err) {
+        console.error("Error al cargar usuarios:", err);
+      }
+    }
+
+    selectUsuario.addEventListener("change", () => {
+      escucharUsuario(selectUsuario.value);
+    });
+
+    cargarUsuariosDesdeBackend();
+  </script>
+</body>
+</html>

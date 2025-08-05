@@ -1,57 +1,160 @@
-/* Estilos generales */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
-
 body {
-  background-color: #fff;
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-image: url('imag2.png'); /* Asegúrate de que la ruta sea correcta */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
 }
 
-/* Barra de navegación */
 .navbar {
-  background-color: #f8f8f8;
-  border-bottom: 1px solid #ddd;
-  padding: 10px 20px;
-  display: flex;
-  justify-content: center;
+  background: rgba(255, 255, 255, 0.25); /* Transparente */
+  backdrop-filter: blur(12px);           /* Difumina fondo */
+  -webkit-backdrop-filter: blur(12px);
+  padding: 20px 0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
   position: sticky;
   top: 0;
   z-index: 10;
 }
 
+
 .nav-icons {
   display: flex;
-  gap: 40px;
+  justify-content: center;
+  gap: 60px;
 }
 
 .icon-item {
   display: flex;
   flex-direction: column;
   align-items: center;
-  cursor: pointer;
-  transition: transform 0.2s ease;
-}
+  color: #333;
+  font-weight: 500;
+  text-decoration: none;
 
-.icon-item:hover {
-  transform: scale(1.1);
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 15px;
+  padding: 8px 12px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease;
+  height: auto;
+  min-width: 80px;
 }
 
 .icon-item img {
-  width: 30px;
-  height: 30px;
-  margin-bottom: 5px;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 6px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
 }
 
-.icon-item p {
-  font-size: 14px;
-  color: #333;
+
+.icon-item:hover {
+  transform: scale(1.05);
 }
 
-/* Contenido principal */
-.contenido {
-  height: 100vh;
+
+main.contenido {
+  position: relative;
+  min-height: 100vh;
+  /* background-color: #f3f8fc; <-- Elimina esto */
+  background-color: transparent; /* 👈 o ponlo transparente */
+}
+
+
+.mensaje-central {
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  transform: translate(-50%, -40%);
+  background-color: #ffffff;
+  padding: 60px 100px;
+  border-radius: 25px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+  text-align: center;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  opacity: 1;
+  z-index: 5;
+  width: 70%;
+  max-width: 800px;
+}
+
+.mensaje-central h2 {
+  font-size: 40px;
+  margin-bottom: 15px;
+  color: #43CEA2;
+}
+
+.mensaje-central p {
+  font-size: 22px;
+  color: #444;
+}
+
+.mensaje-central.oculto {
+  opacity: 0;
+  transform: translate(-50%, -60%);
+  pointer-events: none;
+}
+
+/* SEGUNDO MENSAJE */
+.mensaje-secundario {
+  position: absolute;
+  top: 50%; /* ¡Ahora sí centrado! */
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 50px;
+  padding: 60px 80px;
   background-color: #fff;
+  border-radius: 25px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+  opacity: 1;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  width: 80%;
+  max-width: 900px;
+  z-index: 4;
+}
+
+.mensaje-secundario.oculto {
+  opacity: 0;
+  transform: translate(-50%, -60%);
+  pointer-events: none;
+}
+
+
+
+.mensaje-secundario .lado-izquierdo img {
+  width: 250px;
+  max-width: 100%;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.mensaje-secundario .lado-derecho {
+  max-width: 500px;
+  text-align: left;
+}
+
+.mensaje-secundario .lado-derecho h2 {
+  font-size: 30px;
+  color: #43CEA2;
+  margin-bottom: 10px;
+}
+
+.mensaje-secundario .lado-derecho p {
+  font-size: 18px;
+  color: #333;
+  line-height: 1.6;
+}
+
+.espaciador {
+  height: 100vh;
 }

@@ -1,0 +1,91 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-image: url('imag2.png'); /* ✅ Aquí va tu imagen de fondo */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  margin: 0;
+  padding: 0;
+}
+
+/* 🔙 Botón de volver */
+.volver-btn {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  display: inline-block;
+}
+
+.volver-btn img {
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+}
+
+.ayuda-container {
+  background-color: #fff;
+  max-width: 600px;
+  margin: 80px auto;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.ayuda-container h2 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.ayuda-container p {
+  font-size: 16px;
+  margin-bottom: 25px;
+}
+
+form label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #333;
+}
+
+form input[type="text"],
+form input[type="email"],
+form textarea {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 20px;
+  border: 1px solid #4dd0a4;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: border-color 0.3s ease;
+}
+
+form input[type="text"]:focus,
+form input[type="email"]:focus,
+form textarea:focus {
+  outline: none;
+  border-color: #26a69a;
+}
+
+.btn-enviar {
+  background-color: #4dd0a4;
+  color: #fff;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  width: 100%;
+  transition: background-color 0.3s ease;
+}
+
+.btn-enviar:hover {
+  background-color: #26a69a;
+}
+
+.respuesta {
+  margin-top: 20px;
+  font-weight: bold;
+  color: #00796b;
+}
+

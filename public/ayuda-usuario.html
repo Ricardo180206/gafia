@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Centro de Ayuda - GafIA</title>
+  <link rel="stylesheet" href="css/ayuda.css">
+</head>
+<body>
+
+  <!-- Botón imagen para volver -->
+  <a href="menu-usuario.html" class="volver-btn">
+    <img src="css/logo-home.png" alt="Volver al menú">
+  </a>
+
+  <div class="ayuda-container">
+    <h2>Centro de Ayuda</h2>
+    <p>¿Tienes algún problema o duda? Escríbenos aquí abajo y te responderemos lo antes posible.</p>
+
+    <form id="formAyuda">
+      <label for="nombre">Nombre:</label>
+      <input type="text" name="nombre" id="nombre" required>
+
+      <label for="correo">Correo electrónico:</label>
+      <input type="email" name="correo" id="correo" required>
+
+      <label for="mensaje">Mensaje:</label>
+      <textarea name="mensaje" id="mensaje" rows="5" placeholder="Describe tu problema con detalle" required></textarea>
+
+      <button type="submit" class="btn-enviar">Enviar</button>
+    </form>
+
+    <p id="respuesta" class="respuesta"></p>
+  </div>
+
+  <script>
+    document.getElementById('formAyuda').addEventListener('submit', function (e) {
+      e.preventDefault();
+      enviarFormulario();
+    });
+
+    async function enviarFormulario() {
+      const nombre = document.getElementById('nombre').value;
+      const correo = document.getElementById('correo').value;
+      const mensaje = document.getElementById('mensaje').value;
+
+      try {
+        const res = await fetch('/auth/enviar-ayuda', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ nombre, correo, mensaje })
+        });
+
+        const data = await res.json();
+        document.getElementById('respuesta').textContent = data.message;
+        if (data.success) {
+          document.getElementById('formAyuda').reset();
+        }
+      } catch (err) {
+        console.error(err);
+        document.getElementById('respuesta').textContent = 'Ocurrió un error al enviar tu mensaje.';
+      }
+    }
+  </script>
+</body>
+</html>

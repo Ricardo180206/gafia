@@ -2,11 +2,20 @@ const { Pool } = require('pg');
 require('dotenv').config();
 
 const pool = new Pool({
-    user: process.env.DB_USER,
-    host: process.env.DB_HOST,
-    password: process.env.DB_PASSWORD,
-    database: process.env.DB_DATABASE,
-    port: process.env.DB_PORT
+  connectionString: process.env.DATABASE_URL,
+  ssl: {
+    rejectUnauthorized: false
+  }
 });
+
+// Test de conexión
+pool.connect()
+  .then(client => {
+    console.log("✅ Conectado a Supabase desde Glitch");
+    client.release();
+  })
+  .catch(err => {
+    console.error("❌ Error de conexión a Supabase:", err.message);
+  });
 
 module.exports = pool;

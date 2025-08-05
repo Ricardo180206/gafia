@@ -1,0 +1,62 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-image: url('imag2.png'); /* Imagen de fondo */
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+#map {
+  height: 400px;
+  margin: 20px auto;
+  border-radius: 10px;
+  box-shadow: 0 0 10px #000;
+  max-width: 95%;
+}
+
+.titulo-gps {
+  font-size: 2rem; /* antes estaba en 2.5rem */
+  font-weight: bold;
+  color: white;
+  text-align: center;
+  margin: 20px auto;
+  text-shadow:
+    -2px -2px 0 #000,
+    2px -2px 0 #000,
+    -2px 2px 0 #000,
+    2px 2px 0 #000;
+}
+
+.info-gps {
+  background-color: transparent;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 15px 30px;
+  margin: 30px auto;
+  max-width: 90%;
+  text-align: center;
+  font-size: 1em;
+  text-shadow:
+    -1px -1px 0 #000,
+     1px -1px 0 #000,
+    -1px  1px 0 #000,
+     1px  1px 0 #000;
+  word-wrap: break-word;
+}
+
+.boton-volver {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  z-index: 1000;
+  text-decoration: none;
+}
+
+.boton-volver img {
+  width: 50px;
+  height: 50px;
+  cursor: pointer;
+  display: block;
+}

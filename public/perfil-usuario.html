@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Perfil Usuario - GafIA</title>
+  <link rel="stylesheet" href="css/usuario.css">
+</head>
+<body>
+  <a href="menu-usuario.html" class="btn-volver">
+  <img src="css/logo-home.png" alt="Volver al menú" class="icono-volver">
+</a>
+
+  <div class="admin-container">
+    <div class="profile-header">
+      <div class="photo-container">
+        <img src="./perfil-defecto.png" alt="Foto de perfil" id="fotoPerfil">
+        <input type="file" id="cambiarFoto" style="display: none">
+        <button class="btn-azul" onclick="document.getElementById('cambiarFoto').click()">Cambiar Foto</button>
+      </div>
+      <div>
+        <h2 id="nombreCompleto">Usuario</h2>
+        <p>Rol: <span id="rol">usuario</span></p>
+      </div>
+    </div>
+
+    <form id="formUsuario">
+      <button type="button" class="btn-editar" onclick="habilitarEdicion()">✏️ Editar Perfil</button>
+      <label>Nombre: <input type="text" name="nombre" required readonly></label>
+      <label>Apellido: <input type="text" name="apellido" required readonly></label>
+      <label>Correo: <input type="email" name="correo" required readonly></label>
+      <label>Usuario: <input type="text" name="usuario" required readonly></label>
+      <label>Fecha de nacimiento: <input type="date" name="cumple" required readonly></label>
+      <button class="btn-azul" type="submit">Guardar Cambios</button>
+    </form>
+
+    <button class="btn-rojo" onclick="cerrarSesion()">Cerrar Sesión</button>
+
+  <script>
+    function cerrarSesion() {
+      localStorage.clear();
+      window.location.href = 'index.html';
+    }
+
+    function habilitarEdicion() {
+      const campos = document.querySelectorAll('#formUsuario input');
+      campos.forEach(input => input.removeAttribute('readonly'));
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      const id = localStorage.getItem('userId');
+      const rol = localStorage.getItem('rol');
+
+      if (!id || rol !== 'usuario') {
+        alert('Acceso denegado. Inicia sesión como usuario.');
+        window.location.href = 'index.html';
+        return;
+      }
+
+      try {
+        const res = await fetch(`/auth/perfil/${id}`);
+        const data = await res.json();
+
+        if (data.success) {
+          const u = data.user;
+          document.getElementById('nombreCompleto').innerText = `${u.nombre} ${u.apellido}`;
+          document.querySelector('input[name=nombre]').value = u.nombre;
+          document.querySelector('input[name=apellido]').value = u.apellido;
+          document.querySelector('input[name=correo]').value = u.correo;
+          document.querySelector('input[name=usuario]').value = u.usuario;
+          document.querySelector('input[name=cumple]').value = u.cumple.split('T')[0];
+          document.getElementById('rol').innerText = u.rol;
+          document.getElementById('fotoPerfil').src = u.foto_perfil ? `/uploads/${u.foto_perfil}` : './perfil-defecto.png';
+        } else {
+          alert('No se pudo cargar la información del perfil');
+        }
+      } catch (err) {
+        console.error(err);
+        alert('Error al conectar con el servidor');
+      }
+    });
+
+    document.getElementById('formUsuario').addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      const id = localStorage.getItem('userId');
+      const data = Object.fromEntries(new FormData(this));
+      data.id = id;
+
+      try {
+        const res = await fetch('/auth/usuario-update', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+
+        const result = await res.json();
+        alert(result.message);
+      } catch (error) {
+        console.error(error);
+        alert('Error al actualizar el perfil');
+      }
+    });
+
+    document.getElementById('cambiarFoto').addEventListener('change', async function () {
+      const id = localStorage.getItem('userId');
+      const formData = new FormData();
+      formData.append('foto', this.files[0]);
+
+      try {
+        const res = await fetch(`/auth/subir-foto/${id}`, {
+          method: 'POST',
+          body: formData
+        });
+        const data = await res.json();
+        if (data.success) {
+          document.getElementById('fotoPerfil').src = `/uploads/${data.filename}`;
+        } else {
+          alert('No se pudo subir la foto');
+        }
+      } catch (err) {
+        console.error(err);
+        alert('Error al subir la foto');
+      }
+    });
+  </script>
+</body>
+</html>

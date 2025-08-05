@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GAFIA - GPS en Tiempo Real</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <link rel="stylesheet" href="css/gps.css" />
+</head>
+<body>
+
+  <!-- Botón personalizado (lo agregas tú con tu propia imagen) -->
+  <a href="menu-usuario.html" class="boton-volver">
+    <img src="css/logo-home.png" alt="Volver">
+  </a>
+
+  <!-- Título con fondo y borde -->
+  <div class="titulo-gps">
+    <h1>📍 Rastreo GPS en Tiempo Real</h1>
+  </div>
+
+  <!-- Mapa -->
+  <div id="map"></div>
+
+  <!-- Coordenadas y dirección -->
+  <div class="info-gps">
+    <p><strong>Latitud:</strong> <span id="lat">Cargando...</span></p>
+    <p><strong>Longitud:</strong> <span id="lon">Cargando...</span></p>
+    <p><strong>Dirección:</strong> <span id="direccion">Cargando dirección...</span></p>
+  </div>
+
+  <!-- JS: Leaflet + Firebase -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyCRcVqfMw8vxt3w2BB0bRBB1ffkcthRLAc",
+      authDomain: "gafia-gps.firebaseapp.com",
+      databaseURL: "https://gafia-gps-default-rtdb.firebaseio.com",
+      projectId: "gafia-gps",
+      storageBucket: "gafia-gps.appspot.com",
+      messagingSenderId: "178876975641",
+      appId: "1:178876975641:web:85be22e8a4f1a8a8f8b888"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+    const userId = localStorage.getItem("userId") || "usuario_demo";
+
+    const mapa = L.map('map').setView([-1.8312, -78.1834], 6);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(mapa);
+    const marcador = L.marker([-1.8312, -78.1834]).addTo(mapa);
+
+    function iniciarGPS() {
+      if (navigator.geolocation) {
+        navigator.geolocation.watchPosition((pos) => {
+          const lat = pos.coords.latitude;
+          const lon = pos.coords.longitude;
+
+          marcador.setLatLng([lat, lon]);
+          mapa.setView([lat, lon], 16);
+
+          document.getElementById("lat").textContent = lat.toFixed(6);
+          document.getElementById("lon").textContent = lon.toFixed(6);
+
+          db.ref("usuarios/" + userId).set({
+            latitud: lat,
+            longitud: lon,
+            timestamp: Date.now()
+          });
+
+          // Geocodificación inversa
+          fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`)
+            .then(res => res.json())
+            .then(data => {
+              document.getElementById("direccion").textContent = data.display_name || "Dirección no disponible";
+            });
+        }, (err) => {
+          alert("Error al obtener ubicación: " + err.message);
+        }, {
+          enableHighAccuracy: true
+        });
+      } else {
+        alert("Este navegador no soporta geolocalización.");
+      }
+    }
+
+    window.onload = iniciarGPS;
+  </script>
+</body>
+</html>

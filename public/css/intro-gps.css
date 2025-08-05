@@ -1,0 +1,116 @@
+body {
+  margin: 0;
+  padding: 0;
+  background: url("imag2.png") no-repeat center center fixed;
+  background-size: cover;
+  font-family: 'Segoe UI', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.container {
+  background: rgba(255, 255, 255, 0.75); /* blanco con transparencia */
+  backdrop-filter: blur(8px); /* difumina lo de atrás, da efecto "vidrio" */
+  border-radius: 20px;
+  padding: 40px 30px;
+  animation: fadeIn 1s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  align-items: center;  /* 👈 centra horizontalmente */
+  text-align: center;   /* 👈 centra texto dentro */
+}
+
+
+h1 {
+  font-size: 3em;
+  margin: 0.3em 0;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+  gap: 0.3em;
+}
+
+.zona, .segura {
+  display: inline-block;
+  opacity: 0;
+  color: green;
+  text-shadow: 2px 2px 0 #000;
+}
+
+.zona {
+  animation: slideInLeft 1s ease forwards;
+  animation-delay: 1s; /* después del container */
+}
+
+.segura {
+  animation: slideInRight 1s ease forwards;
+  animation-delay: 1.5s;
+}
+
+.logo {
+  width: 200px;
+  height: auto;
+  margin: 20px 0;
+  opacity: 0;
+  animation: fadeUp 1s ease forwards;
+  animation-delay: 2.2s;
+}
+
+.descripcion {
+  font-size: 1.1em;
+  color: white;
+  text-shadow: 2px 2px 0 #000;
+  max-width: 500px;
+  margin: 0 auto;
+  opacity: 0;
+  animation: fadeUp 1s ease forwards;
+  animation-delay: 2.5s;
+}
+
+/* Animaciones */
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes zoomFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
